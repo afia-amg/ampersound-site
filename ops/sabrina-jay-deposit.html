@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex, nofollow"><title>AMG deposit link</title></head>
+<body style="font-family:sans-serif;background:#0f1114;color:#f0ebe4;padding:2rem">
+<h1>Sabrina &amp; Jay deposit link</h1>
+<p>One-time internal tool. Creates the $637.50 deposit link and saves it to their agreement.</p>
+<button type="button" id="go">Create deposit link</button>
+<pre id="out" style="white-space:pre-wrap"></pre>
+<script>
+document.getElementById('go').addEventListener('click',function(){
+ var b=this;b.disabled=true;b.textContent='Creating...';
+ fetch('/.netlify/functions/create-payment-link',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({clientName:'Sabrina & Jay',eventName:'Sabrina & Jay Wedding',eventDate:'2027-07-17',eventType:'Wedding',venue:'Crescent Hall',services:'DJ / Sound Direction, MC / Event Hosting',amount:637.5,balance:637.5,agreementTaskId:'86bd7xpcq',leadTaskId:'86bd0y4av',email:'smbedell108@gmail.com'})})
+ .then(function(r){return r.text().then(function(t){return 'HTTP '+r.status+'\n'+t;});})
+ .then(function(t){document.getElementById('out').textContent=t;b.textContent='Done';})
+ .catch(function(e){document.getElementById('out').textContent='Error: '+e.message;b.textContent='Failed';});
+});
+</script>
+</body></html>
