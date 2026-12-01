@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Sabrina &amp; Jay | Ampersound Media Group</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Open+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/partner-docs/_assets/portal.css">
+</head>
+<body>
+<nav class="nav" id="nav"></nav>
+<main id="main"></main>
+<footer class="site">Ampersound Media Group &middot; Sound. Presence. Atmosphere.</footer>
+<script src="/partner-docs/_assets/defaults.js"></script>
+<script>
+/* Sabrina & Jay wedding proposal. Phase 2 portal: this file holds only design and
+ * copy. Every client fact (names, email, date, times, venue, prices, payment link)
+ * comes from their agreement in ClickUp (Portal Slug: sabrina-jay).
+ * Built from the Nov 30, 2026 discovery call: Event Flow, Afia on MC and Adam on DJ,
+ * load-in at 5:00 PM through 9:00 PM, $1,500 less the 15% bridal expo courtesy Afia
+ * promised on the call. Reception only, so no ceremony moments. */
+window.PORTAL = {
+ "slug": "sabrina-jay",
+ "source": "clickup",
+ "mode": "proposal",
+ "client": {
+  "packageName": "Event Flow",
+  "inclusions": [
+   "Afia as your MC and host, from load-in at {{start}} to the last song at {{end}}",
+   "Adam live-mixing modern pop, dance, Top 100, and Afrobeats, never a playlist on shuffle",
+   "Full professional sound system and wireless microphones, sized for up to 200 guests",
+   "Announcements, toasts, and timeline cues coordinated with your Something Blue planners",
+   "Online planning for your timeline and songs, open as soon as you book"
+  ]
+ },
+ "pricing": {
+  "lines": [
+   { "label": "Event Flow, {{start}} to {{end}}", "note": "Afia on the microphone, Adam on the music", "value": "$1,500.00" },
+   { "label": "Bridal expo courtesy, 15% off", "note": "The expo rate we promised on our call", "value": "\u2212 $225.00", "credit": true },
+   { "label": "Travel", "note": "Crescent Hall is in Sandy, our home base", "value": "Included", "credit": true },
+   { "label": "Setup and breakdown", "note": "On our clock, not yours", "value": "Included", "credit": true }
+  ],
+  "totalNote": "Host and live DJ for your whole reception. Two of us, one price, no travel fee."
+ },
+ "heard": {
+  "title": "Sabrina and Jay, here is what we heard",
+  "body": [
+   "{{dateShort}} at Crescent Hall in Sandy. One open room, maybe tables up on the balcony, and somewhere between 150 and 200 of your people.",
+   "You want it high energy and international: modern pop, dance, Top 100, and Afrobeats. No classic wedding playlist, no classic rock, and definitely no Sweet Caroline.",
+   "Adam does not play a static playlist. He mixes live and reads the floor, so your must plays become the foundation and he builds the energy around them, keeping it exactly where you want it from 7 to 9.",
+   "A few toasts, not a lot of speeches. Afia carries the microphone: announcements, toasts, and pulling the whole room onto the floor, working from the plan you build with your Something Blue planners."
+  ]
+ },
+ "runOfShow": [
+  { "time": "5:00 PM", "event": "Load-in, sound check, and microphone check", "who": "sound", "quiet": true },
+  { "time": "6:00 PM", "event": "Guests arrive. Upbeat music as the room fills", "who": "sound" },
+  { "time": "6:30 PM", "event": "Welcome and your grand entrance", "who": "both" },
+  { "time": "6:40 PM", "event": "Toasts, short and sweet", "who": "mic" },
+  { "time": "6:50 PM", "event": "First dance", "who": "both" },
+  { "time": "7:00 PM", "event": "Dance floor opens. Pop, dance, Top 100, and Afrobeats, Adam live", "who": "sound" },
+  { "time": "8:45 PM", "event": "Last call and final song announcement", "who": "mic" },
+  { "time": "8:55 PM", "event": "Last dance", "who": "both" },
+  { "time": "9:00 PM", "event": "Music ends and send-off", "who": "both" }
+ ],
+ "runOfShowNote": "Drafted from our call: setup at 5, guests at 6, dancing from 7 to 9. Your entrance, toasts, and dinner are placeholders until we build the plan with your planners. Move anything; we lock it together two weeks out.",
+ "nextStep": {
+  "body": "Talk it over together. When you are ready, sign and place the {{deposit}} deposit right here to hold {{dateShort}}. Questions first? Email any time, or grab a time below.",
+  "callLabel": "Book a quick follow-up call",
+  "callUrl": "https://scheduler.zoom.us/afia-chin-roberts/discovery-meeting-with-ampersound-media-group"
+ },
+ "agreement": function (P) {
+  var c = P.client;
+  var a = AMG.standardAgreement({
+   client: c.contacts + " and Jay",
+   eventDateLong: c.eventDateLong,
+   venue: c.venue + (c.venueDetail ? ", " + c.venueDetail : ""),
+   start: c.start,
+   end: c.end,
+   guests: c.guests,
+   crew: "Afia Chin-Roberts, MC, and Adam Roberts, DJ",
+   scope: "MC and live DJ services for the wedding reception from " + c.start + " to " + c.end + ", including load-in and sound check from " + c.start + ", music as guests arrive, announcements, grand entrance, toasts, first dance, a live DJ dance party, and real-time timeline cues coordinated with Client's wedding planner.",
+   discount: "This includes a 15% bridal expo courtesy of $225.00 off the $1,500.00 Event Flow rate.",
+   balanceDue: P.pricing.balanceDue,
+   overtimeNote: "Overtime is subject to Crescent Hall's approval and rental window.",
+   special: [
+    { title: "Bridal Expo Courtesy", body: "The 15% bridal expo courtesy ($225.00) applies when this agreement is signed on or before December 15, 2026." },
+    { title: "Reception End Time", body: "Coverage ends at " + c.end + ". If the reception continues past " + c.end + ", the additional time is billed under the Overtime terms above." },
+    { title: "Venue Sound", body: "Ampersound provides its own full sound system and wireless microphones. If Crescent Hall's house system is needed for the balcony or any other area, Client confirms access with the venue at least 14 days before the event." },
+    { title: "Add-Ons", body: "Lighting and a fog machine are not included. Either can be added by written custom quote, subject to Crescent Hall's rules." },
+    { title: "Music", body: "High energy modern pop, dance, Top 100, and Afrobeats. Classic rock, classic wedding standards, and \"Sweet Caroline\" will not be played. Client's do-not-play list in the portal is binding." }
+   ]
+  });
+  a.clauses = a.clauses.map(function (cl) {
+   if (cl.title === "Travel") return { title: cl.title, body: "No travel fee applies. Crescent Hall in Sandy is within 50 miles of Ampersound's home base." };
+   if (cl.title === "Client Responsibilities") return { title: cl.title, body: "Client will: provide 1 dedicated 20-amp circuit within 50 feet of the setup area; provide load-in access by " + c.start + " for setup and sound check; send the final timeline, key moments, and music preferences at least 14 days before the event; name 1 day-of point of contact who can make real-time decisions; and share any venue restrictions (sound limits, curfews, equipment rules) at least 14 days before the event." };
+   if (cl.title === "Ampersound Responsibilities") return { title: cl.title, body: "Ampersound will: arrive by " + c.start + " for load-in and sound check, with music playing when guests arrive; provide all equipment for the selected package in professional working condition, with backup gear on site; honor Client's music requests and do-not-play list; dress to the formality of the event; and communicate proactively about any concerns or changes." };
+   if (cl.title === "Timeline & Coordination") return { title: cl.title, body: "Ampersound serves as MC and timeline lead on the event day and coordinates the run of show with Client's wedding planner. This does not include full-service wedding planning. The final run of show is locked 14 days before the event and shared with the venue and key vendors." };
+   return cl;
+  });
+  return a;
+ },
+ "footnote": "This pricing, including the bridal expo courtesy, is held for you through December 15, 2026. You can always find this portal at ampersoundmediagroup.com by entering your email. Questions any time: afia@ampersoundmediagroup.com",
+ "playbookIntro": "{{free}} of these {{n}} recommendations cost nothing, and all of them work whether or not you book us.",
+ "playbookLead": {
+  "title": "The one that matters most",
+  "body": "Decide what 9:00 to 9:30 looks like. Our coverage ends at 9:00, and your planner's first note had the reception running to 9:30. Either plan your send-off for 9:00, or tell us now and we will add the last half hour at our overtime rate, so the night ends on a peak instead of house lights."
+ },
+ "playbook": [
+  { "title": "Ask Crescent Hall what the house sound covers", "cost": "Free", "body": "Crescent Hall includes an onsite sound system. Ask whether vendors can connect to it and whether it reaches the balcony. We bring our own full system either way, so this is about the balcony, not a backup." },
+  { "title": "Confirm vendor access by 5:00", "cost": "Free", "body": "Crescent Hall counts all vendor setup inside your rental window. Make sure your block lets us load in by 5:00, so the music is already up when your first guest walks in at 6." },
+  { "title": "Plan the room for 200", "cost": "Free", "body": "The hall seats about 150 comfortably and 200 at most. If your list lands near 200, settle the balcony tables early so the dance floor keeps its space." },
+  { "title": "Keep the toasts to three", "cost": "Free", "body": "You said a few toasts, not many. Three speakers at about three minutes each keeps the room with you and gets everyone dancing by 7." },
+  { "title": "Start one shared playlist now", "cost": "Free", "body": "Every Afrobeats track and pop song that gets you two moving. Keep adding as new music drops before July. Adam builds the night around it." },
+  { "title": "Send us the names that matter", "cost": "Free", "body": "Phonetic spellings for your wedding party, toast givers, and anyone being honored. Every name said right gets noticed." }
+ ],
+ "playbookClose": {
+  "title": "Want these built into the day?",
+  "body": "They are already in the run of show on the Proposal tab. Reply any time at <a href='mailto:afia@ampersoundmediagroup.com'>afia@ampersoundmediagroup.com</a>."
+ },
+ "labels": AMG.weddingLabels,
+ "momentFields": [
+  { "key": "grandEntrance", "label": "Grand Entrance", "hint": "Your walk into Crescent Hall" },
+  { "key": "firstDance", "label": "First Dance", "hint": "" },
+  { "key": "fatherDaughter", "label": "Father / Daughter Dance", "hint": "" },
+  { "key": "motherSon", "label": "Mother / Son Dance", "hint": "" },
+  { "key": "cake", "label": "Cake Cutting", "hint": "" },
+  { "key": "danceOpener", "label": "Dance Floor Opener", "hint": "The song that gets everyone up at 7" },
+  { "key": "lastDance", "label": "Last Dance", "hint": "Closing out the night at {{end}}" },
+  { "key": "exit", "label": "Send-Off", "hint": "" }
+ ],
+ "vibes": [
+  ["high", "High energy all night, lighter while guests arrive and eat"],
+  ["mixed", "Conversational through dinner, energized on the dance floor"],
+  ["nopref", "No preference, read the room and call it"]
+ ],
+ "requests": [
+  ["couple-first", "Take requests, but our list comes first"],
+  ["none", "No guest requests"],
+  ["open", "Open requests, bring on the chaos"]
+ ],
+ "vendors": AMG.vendors,
+ "songSeed": {
+  "moments": { "grandEntrance": "", "firstDance": "", "fatherDaughter": "", "motherSon": "", "cake": "", "danceOpener": "", "lastDance": "", "exit": "" },
+  "mustPlay": [""],
+  "dontPlay": ["Sweet Caroline - Neil Diamond", "Classic rock", "Classic wedding standards"],
+  "playlist": "",
+  "vibe": "high",
+  "guestRequests": "couple-first",
+  "notes": "High energy and international all night: modern pop, dance, Top 100, and Afrobeats."
+ },
+ "timelineSeed": {
+  "moments": [
+   { "time": "5:00 PM", "event": "Ampersound load-in and sound check" },
+   { "time": "6:00 PM", "event": "Guests arrive" },
+   { "time": "6:30 PM", "event": "Welcome and grand entrance" },
+   { "time": "6:40 PM", "event": "Toasts" },
+   { "time": "6:50 PM", "event": "First dance" },
+   { "time": "7:00 PM", "event": "Dance floor opens" },
+   { "time": "8:45 PM", "event": "Last call" },
+   { "time": "8:55 PM", "event": "Last dance" },
+   { "time": "9:00 PM", "event": "Send-off" }
+  ],
+  "notes": "Draft from our call. Dinner and toast times shift once your planners set the flow."
+ },
+ "staffingOptions": null
+};
+</script>
+<script src="/partner-docs/_assets/portal-loader.js"></script>
+</body>
+</html>

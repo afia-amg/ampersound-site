@@ -247,6 +247,32 @@
   force = true
 
 [[redirects]]
+  from = "/partner-docs/sabrina-jay"
+  to = "/client-portal/sabrina-jay/"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/partner-docs/sabrina-jay/*"
+  to = "/client-portal/sabrina-jay/:splat"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/client-portal/sabrina-jay"
+  to = "/partner-docs/sabrina-jay/index.html"
+  status = 200
+  force = true
+[[redirects]]
+  from = "/client-portal/sabrina-jay/"
+  to = "/partner-docs/sabrina-jay/index.html"
+  status = 200
+  force = true
+[[redirects]]
+  from = "/client-portal/sabrina-jay/*"
+  to = "/partner-docs/sabrina-jay/:splat"
+  status = 200
+  force = true
+
+[[redirects]]
   from = "/partner-docs/vessel-kitchen-herriman"
   to = "/client-portal/vessel-kitchen-herriman/"
   status = 301
