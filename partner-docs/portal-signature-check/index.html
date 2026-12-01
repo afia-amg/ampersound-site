@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Internal Signature Test | Ampersound Media Group</title>
+<link rel="stylesheet" href="/partner-docs/_assets/portal.css">
+</head>
+<body>
+<nav class="nav" id="nav"></nav><main id="main"></main>
+<footer class="site">Ampersound Media Group &middot; Internal test portal</footer>
+<script src="/partner-docs/_assets/defaults.js"></script>
+<script>
+/* Internal test only. Never used for a client or a real payment. */
+window.PORTAL = {
+ "slug":"portal-signature-check", "source":"clickup", "mode":"proposal",
+ "client":{"packageName":"Internal Test","inclusions":["Test only, no client booking or payment"]},
+ "pricing":{"lines":[{"label":"Test service","note":"Internal verification only","value":"{{total}}"}],"totalNote":"Internal test only."},
+ "heard":{"title":"Internal test","body":["This portal tests signature storage. It is not a client agreement."]},
+ "nextStep":{"body":"Sign as Portal Signature Test to check the internal agreement.","callLabel":"Email Afia","callUrl":"mailto:afia@ampersoundmediagroup.com"},
+ "agreement":function(P){return AMG.standardAgreement({client:P.client.name,eventDateLong:P.client.eventDateLong,venue:P.client.venue,start:P.client.start,end:P.client.end,guests:P.client.guests||"test",crew:"Test crew",scope:"Internal test only, not a real contract.",balanceDue:P.pricing.balanceDue,intro:"Internal test only."});},
+ "footnote":"Internal test only. Do not send to clients.",
+ "labels":AMG.weddingLabels,
+ "momentFields":[{"key":"opener","label":"Opening song","hint":"Internal test"}],
+ "vibes":[["mixed","Read the room"]],"requests":[["none","No requests"]],"vendors":null,
+ "songSeed":{"moments":{"opener":""},"mustPlay":[""],"dontPlay":[""],"playlist":"","vibe":"mixed","guestRequests":"none","notes":""},
+ "timelineSeed":{"moments":[{"time":"{{start}}","event":"Internal test"}],"notes":""},
+ "staffingOptions":null
+};
+</script>
+<script src="/partner-docs/_assets/portal-loader.js"></script>
+</body>
+</html>

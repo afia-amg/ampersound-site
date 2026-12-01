@@ -12,6 +12,7 @@
     "vessel-kitchen-herriman": { "kind": "client", "stage": "awaiting-signature", "payment": "stripe", "source": "clickup", "agreementTaskId": "86bd6ht2z" },
     "donnielle": { "kind": "partner" },
     "portal-test": { "kind": "test" },
-    "portal-pilot": { "kind": "test", "source": "clickup" }
+    "portal-pilot": { "kind": "test", "source": "clickup" },
+    "portal-signature-check": { "kind": "test", "source": "clickup" }
   }
 }
