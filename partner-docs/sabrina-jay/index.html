@@ -20,9 +20,10 @@
  * copy. Every client fact (names, email, date, times, venue, prices, payment link)
  * comes from their agreement in ClickUp (Portal Slug: sabrina-jay).
  * Built from the Nov 30, 2026 discovery call: Event Flow, Afia on MC and Adam on DJ,
- * load-in at 5:00 PM through 9:00 PM, $1,500 less the 15% bridal expo courtesy Afia
+ * load-in at 5:00 PM through 9:30 PM, $1,500 less the 15% bridal expo courtesy Afia
  * promised on the call. Reception only, so no ceremony moments.
- * Dec 1, 2026: vendor recommendations removed at Afia's request. */
+ * Dec 1, 2026: vendor recommendations removed at Afia's request.
+ * Dec 1, 2026: coverage extended to 9:30 PM at no additional charge. */
 window.PORTAL = {
  "slug": "sabrina-jay",
  "source": "clickup",
@@ -51,7 +52,7 @@ window.PORTAL = {
   "body": [
    "{{dateShort}} at Crescent Hall in Sandy. One open room, maybe tables up on the balcony, and somewhere between 150 and 200 of your people.",
    "You want it high energy and international: modern pop, dance, Top 100, and Afrobeats. No classic wedding playlist, no classic rock, and definitely no Sweet Caroline.",
-   "Adam does not play a static playlist. He mixes live and reads the floor, so your must plays become the foundation and he builds the energy around them, keeping it exactly where you want it from 7 to 9.",
+   "Adam does not play a static playlist. He mixes live and reads the floor, so your must plays become the foundation and he builds the energy around them, keeping it exactly where you want it through {{end}}.",
    "A few toasts, not a lot of speeches. Afia carries the microphone: announcements, toasts, and pulling the whole room onto the floor, working from the plan you build with your Something Blue planners."
   ]
  },
@@ -62,11 +63,11 @@ window.PORTAL = {
   { "time": "6:40 PM", "event": "Toasts, short and sweet", "who": "mic" },
   { "time": "6:50 PM", "event": "First dance", "who": "both" },
   { "time": "7:00 PM", "event": "Dance floor opens. Pop, dance, Top 100, and Afrobeats, Adam live", "who": "sound" },
-  { "time": "8:45 PM", "event": "Last call and final song announcement", "who": "mic" },
-  { "time": "8:55 PM", "event": "Last dance", "who": "both" },
-  { "time": "9:00 PM", "event": "Music ends and send-off", "who": "both" }
+  { "time": "9:15 PM", "event": "Last call and final song announcement", "who": "mic" },
+  { "time": "9:25 PM", "event": "Last dance", "who": "both" },
+  { "time": "9:30 PM", "event": "Music ends and send-off", "who": "both" }
  ],
- "runOfShowNote": "Drafted from our call: setup at 5, guests at 6, dancing from 7 to 9. Your entrance, toasts, and dinner are placeholders until we build the plan with your planners. Move anything; we lock it together two weeks out.",
+ "runOfShowNote": "Drafted from our call: setup at 5, guests at 6, dancing from about 7. Coverage through 9:30 is included at no extra charge. Your entrance, toasts, and dinner are placeholders until we build the plan with your planners. Move anything; we lock it together two weeks out.",
  "nextStep": {
   "body": "Talk it over together. When you are ready, sign and place the {{deposit}} deposit right here to hold {{dateShort}}. Questions first? Email any time, or grab a time below.",
   "callLabel": "Book a quick follow-up call",
@@ -88,7 +89,7 @@ window.PORTAL = {
    overtimeNote: "Overtime is subject to Crescent Hall's approval and rental window.",
    special: [
     { title: "Bridal Expo Courtesy", body: "The 15% bridal expo courtesy ($225.00) applies when this agreement is signed on or before December 15, 2026." },
-    { title: "Reception End Time", body: "Coverage ends at " + c.end + ". If the reception continues past " + c.end + ", the additional time is billed under the Overtime terms above." },
+    { title: "Reception End Time", body: "Coverage through " + c.end + " is included in the agreed fee at no extra charge. If the reception continues past " + c.end + ", the additional time is billed under the Overtime terms above." },
     { title: "Venue Sound", body: "Ampersound provides its own full sound system and wireless microphones. If Crescent Hall's house system is needed for the balcony or any other area, Client confirms access with the venue at least 14 days before the event." },
     { title: "Add-Ons", body: "Lighting and a fog machine are not included. Either can be added by written custom quote, subject to Crescent Hall's rules." },
     { title: "Music", body: "High energy modern pop, dance, Top 100, and Afrobeats. Classic rock, classic wedding standards, and \"Sweet Caroline\" will not be played. Client's do-not-play list in the portal is binding." }
@@ -107,7 +108,7 @@ window.PORTAL = {
  "playbookIntro": "{{free}} of these {{n}} recommendations cost nothing, and all of them work whether or not you book us.",
  "playbookLead": {
   "title": "The one that matters most",
-  "body": "Decide what 9:00 to 9:30 looks like. Our coverage ends at 9:00, and your planner's first note had the reception running to 9:30. Either plan your send-off for 9:00, or tell us now and we will add the last half hour at our overtime rate, so the night ends on a peak instead of house lights."
+  "body": "Your reception coverage runs through 9:30 PM at no extra charge. Check the venue's rental window with your planner so your last dance and send-off fit comfortably before the space closes."
  },
  "playbook": [
   { "title": "Ask Crescent Hall what the house sound covers", "cost": "Free", "body": "Crescent Hall includes an onsite sound system. Ask whether vendors can connect to it and whether it reaches the balcony. We bring our own full system either way, so this is about the balcony, not a backup." },
@@ -160,9 +161,9 @@ window.PORTAL = {
    { "time": "6:40 PM", "event": "Toasts" },
    { "time": "6:50 PM", "event": "First dance" },
    { "time": "7:00 PM", "event": "Dance floor opens" },
-   { "time": "8:45 PM", "event": "Last call" },
-   { "time": "8:55 PM", "event": "Last dance" },
-   { "time": "9:00 PM", "event": "Send-off" }
+   { "time": "9:15 PM", "event": "Last call" },
+   { "time": "9:25 PM", "event": "Last dance" },
+   { "time": "9:30 PM", "event": "Send-off" }
   ],
   "notes": "Draft from our call. Dinner and toast times shift once your planners set the flow."
  },
