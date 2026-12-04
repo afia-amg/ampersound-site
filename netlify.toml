@@ -143,6 +143,32 @@
   force = true
 
 [[redirects]]
+  from = "/partner-docs/green-wave-utah"
+  to = "/client-portal/green-wave-utah/"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/partner-docs/green-wave-utah/*"
+  to = "/client-portal/green-wave-utah/:splat"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/client-portal/green-wave-utah"
+  to = "/partner-docs/green-wave-utah/index.html"
+  status = 200
+  force = true
+[[redirects]]
+  from = "/client-portal/green-wave-utah/"
+  to = "/partner-docs/green-wave-utah/index.html"
+  status = 200
+  force = true
+[[redirects]]
+  from = "/client-portal/green-wave-utah/*"
+  to = "/partner-docs/green-wave-utah/:splat"
+  status = 200
+  force = true
+
+[[redirects]]
   from = "/partner-docs/jaylin-goines"
   to = "/client-portal/jaylin-goines/"
   status = 301
