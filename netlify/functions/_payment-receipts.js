@@ -6,6 +6,8 @@ const PORTALS={
  'rose-josh':{email:'rose.josh.home@gmail.com',taskId:'86bct9jkz',linkId:'plink_1UVEajBKPpxdHQElGhLmUODv',amount:67500},
  'angela-joe':{email:'angelahussain99@gmail.com',taskId:'86bctjffd',linkId:'plink_1UVa9PBKPpxdHQEl78mAIESl',amount:63750,installments:[{num:2,taskId:'86bd0phz5',amount:63750,allowMappedIdentity:false}]},
  'acs-hope-gala':{email:'averiel.bailey@cancer.org',taskId:'86bcxhw1t',paymentMethod:'external',amount:165000},
+ // Donated $0 engagement: the current signature is the booking. No Stripe link exists.
+ 'green-wave-utah':{email:'greenwaveutah@gmail.com',taskId:'86bd8pep4',paymentMethod:'donated',amount:0},
  'jaylin-goines':{email:'jaylingoines131594@gmail.com',legacyBooked:true},'portal-test':{email:'signature-test@ampersoundmediagroup.com',taskId:'86bct9u1m',legacyBooked:true},
  'angelica-nathan':{email:'liffcakeparties@gmail.com',legacyBooked:true},'katie-ryan':{email:'ryan.nelson.jrn@gmail.com',legacyBooked:true},
  'jesse-zariah':{email:'jesseradike1@gmail.com',taskId:'86bb71btb',legacyBooked:true,installments:[{num:1,taskId:'86bb9b41r',amount:47813,legacyPaid:true},{num:2,taskId:'86bb9b41v',amount:47813,legacyPaid:true},{num:3,taskId:'86bb9b420',amount:47813},{num:4,taskId:'86bb9b426',amount:47811}]}
@@ -68,6 +70,12 @@ function externalPaymentConfirmed(task,config){
  const value=String(scalarField(task,id)||'').trim().toLowerCase();
  return ['payment recieved','payment received'].includes(value)||!!(raw&&raw.value==='7601cdf4-5cee-49ef-a8bf-802350a5bdcc');
 }
+// A donated booking has no money to verify. It counts only for a registered $0
+// portal whose own agreement still shows a $0 Total Fee; anything else fails closed.
+function donatedBookingValid(task,config){
+ const total=scalarField(task,AGREEMENT_FIELDS.total);
+ return !!config.taskId&&config.taskId===task.id&&config.amount===0&&total!==null&&total!==''&&Number.isFinite(Number(total))&&Math.round(Number(total)*100)===0;
+}
 async function bookingState(config,task){
  if(!task)return{verified:false,unlocked:false,signed:false,source:'stripe-webhook'};
  const email=String(scalarField(task,AGREEMENT_FIELDS.email)||'').trim().toLowerCase();
@@ -77,6 +85,10 @@ async function bookingState(config,task){
  if(config.legacyBooked)return{verified:false,unlocked:true,signed:true,source:'existing-booking'};
  const sig=await signatureRecord(task);
  const signedFields={signed:!!sig,signedName:sig?sig.signedName:null,signedAt:sig?sig.signedAt:null};
+ if(config.paymentMethod==='donated'){
+  if(!donatedBookingValid(task,config))throw Error('Donated booking mismatch');
+  return{verified:false,unlocked:!!sig,source:sig?'existing-booking':'donated',paymentMethod:'donated',...signedFields};
+ }
  if(config.paymentMethod==='external'){
   const confirmed=externalPaymentConfirmed(task,config);
   return{verified:false,unlocked:!!sig&&confirmed,source:confirmed?'existing-booking':'external-payment',paymentMethod:'external',confirmationSource:confirmed?'operator-confirmed-ach':null,...signedFields};
