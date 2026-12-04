@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Green Wave Utah | Ampersound Media Group</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Open+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/partner-docs/_assets/portal.css">
+</head>
+<body>
+<nav class="nav" id="nav"></nav>
+<main id="main"></main>
+<footer class="site">Ampersound Media Group &middot; Sound. Presence. Atmosphere.</footer>
+<script src="/partner-docs/_assets/defaults.js"></script>
+<script>
+/* Green Wave Utah, Rock for Reproductive Rights. Donated emcee hosting: $0, no
+ * deposit, no balance, no Stripe link. The flow is quote, agreement, sign. The
+ * current signature on the ClickUp agreement (86bd8pep4) is the booking, so the
+ * Run of Show opens once it is on file. Reviews are welcome but never required,
+ * and are not a condition of the donated hosting. The Songs tab is hidden because
+ * this is an emcee-only engagement. Agreed with Afia, December 2, 2026. */
+(function () {
+ var agreement = AMG.standardAgreement({
+  client: "Green Wave Utah",
+  eventDateLong: "Saturday, February 27, 2027",
+  venue: "The Pearl on Main, 7711 S Main St, Midvale, UT 84047",
+  start: "7:00 PM",
+  end: "11:00 PM",
+  guests: "50 to 150",
+  crew: "Afia Chin-Roberts, emcee",
+  scope: "",
+  balanceDue: "",
+  intro: "This is the full agreement between Ampersound and Green Wave Utah for donated emcee hosting at Rock for Reproductive Rights. No money changes hands. If anything needs adjusting, we are open to that conversation.",
+  special: [
+   { title: "Reviews", body: "Reviews are welcome but never required. Whether or not Client leaves a review has no effect on this agreement or on the donated services." },
+   { title: "Promotion", body: "Client may use Afia Chin-Roberts' name, headshot, bio, and the Instagram handles @noverramentions and @ampersoundmediagroup to promote Rock for Reproductive Rights." }
+  ]
+ });
+ var DROP = { "Payment Method": true };
+ agreement.clauses = agreement.clauses.filter(function (c) { return !DROP[c.title]; }).map(function (c) {
+  if (c.title === "Services") return { title: c.title, body: "Donated Emcee Hosting (Afia Chin-Roberts, emcee): Afia hosts Rock for Reproductive Rights from 7:00 PM to 11:00 PM, welcoming guests, introducing the bands, covering transitions and announcements, and supporting fundraising moments for Utah Abortion Fund. No DJ, sound, or AV services are included." };
+  if (c.title === "Compensation") return { title: c.title, body: "Ampersound is donating these services. The fee is $0: no deposit, no balance, and no invoice. Nothing is owed now or later." };
+  if (c.title === "Deposit & Date Reservation") return { title: "Date Reservation", body: "Signing this agreement reserves Afia Chin-Roberts for Client on Saturday, February 27, 2027. No payment is required to confirm the date." };
+  if (c.title === "Travel") return { title: c.title, body: "No travel fee applies. The Pearl on Main in Midvale is within 50 miles of Salt Lake City." };
+  if (c.title === "Cancellation by Client") return { title: c.title, body: "Client may cancel at any time by written notice to afia@ampersoundmediagroup.com. Because no fee is charged, nothing is owed or refunded. We ask for as much notice as possible so Afia can release the date." };
+  if (c.title === "Cancellation by Ampersound") return { title: c.title, body: "If Ampersound must cancel due to an emergency or force majeure, Ampersound will notify Client as soon as possible and help find a replacement host where it can." };
+  if (c.title === "Client Responsibilities") return { title: c.title, body: "Client will: arrange a working microphone and sound system through the venue or the event's production team; confirm Afia's arrival time, the run of show, and mic and sound arrangements at the January planning meeting; name 1 day-of point of contact who can make real-time decisions; and share any venue rules (sound limits, curfews, stage access) at least 14 days before the event." };
+  if (c.title === "Ampersound Responsibilities") return { title: c.title, body: "Ampersound will: have Afia arrive about 1 hour before the 7:00 PM start (around 6:00 PM, to be confirmed at the January planning meeting); prepare band introductions, transitions, and announcements from Client's run of show; dress to the event; and communicate proactively about any concerns or changes." };
+  if (c.title === "Equipment") return { title: c.title, body: "Ampersound provides no equipment for this engagement. The microphone and sound system come from the venue or Client's production team." };
+  if (c.title === "Timeline & Coordination") return { title: c.title, body: "Ampersound serves as emcee and follows Client's run of show, taking cues from Client's day-of contact. This does not include event planning or production management. The final run of show is locked 14 days before the event." };
+  if (c.title === "Overtime") return { title: c.title, body: "If the event runs past 11:00 PM, any additional hosting is at Afia's discretion and availability, at no charge. No overtime is billed." };
+  if (c.title === "Liability") return { title: c.title, body: "Ampersound is not liable for venue issues (power outages, noise complaints, structural limits), microphone or sound system failures, weather or acts of nature, guest behavior or property damage caused by attendees, or delays caused by performers, other vendors, venue staff, or timeline changes outside Ampersound's control. A certificate of liability insurance is available to the venue on request." };
+  if (c.title === "Force Majeure") return { title: c.title, body: "Neither party is liable for failure to perform due to circumstances beyond reasonable control, including natural disasters, severe weather, government actions, pandemic restrictions, civil unrest, or venue closures. Both parties will work in good faith to reschedule or to cancel without penalty." };
+  return c;
+ });
+
+ window.PORTAL = {
+  "slug": "green-wave-utah",
+  "mode": "proposal",
+  "donated": true,
+  "client": {
+   "name": "Green Wave Utah",
+   "contacts": "KellyAnne Ward & September McKinnon",
+   "signerDefault": "",
+   "primaryEmail": "greenwaveutah@gmail.com",
+   "allEmails": ["greenwaveutah@gmail.com", "septembermckinnon92@gmail.com"],
+   "eventDate": "2027-02-27",
+   "eventDateLong": "Saturday, February 27, 2027",
+   "badge": "Feb 27, 2027",
+   "eventName": "Rock for Reproductive Rights",
+   "eventType": "Community Event",
+   "venue": "The Pearl on Main",
+   "venueDetail": "The Pearl on Main \u00b7 7711 S Main St, Midvale, UT 84047",
+   "coverageWindow": "7:00 PM to 11:00 PM",
+   "guests": "50 to 150",
+   "packageName": "Donated Emcee Hosting",
+   "hours": "7:00 to 11:00 PM",
+   "services": ["MC / Event Hosting"],
+   "inclusions": [
+    "Afia Chin-Roberts hosting from 7:00 to 11:00 PM",
+    "Guest welcome, band introductions, and transitions",
+    "Announcements for mocktails, gift drawings, and swag",
+    "Fundraising moments for Utah Abortion Fund"
+   ]
+  },
+  "pricing": {
+   "lines": [
+    { "label": "Emcee hosting, 7:00 to 11:00 PM", "note": "Afia Chin-Roberts \u00b7 donated to benefit Utah Abortion Fund", "value": "Donated" }
+   ],
+   "serviceSubtotal": 0,
+   "total": 0,
+   "deposit": 0,
+   "balance": 0,
+   "balanceDue": "",
+   "totalNote": "Donated. No deposit, no balance, no invoice. Local to Midvale, so no travel fee."
+  },
+  "heard": {
+   "title": "What we heard",
+   "body": [
+    "Rock for Reproductive Rights is Green Wave Utah's annual fundraiser for Utah Abortion Fund, at The Pearl on Main on Saturday, February 27, 2027. Doors at 6, music at 7.",
+    "Live bands, mocktails, gift drawings, and swag, with Safe Zone and the Chamber taking part. All ages welcome.",
+    "You asked Afia to emcee: keep the night moving between bands, and make sure the room hears why everyone came."
+   ]
+  },
+  "nextStep": {
+   "body": "Read the agreement and sign it here. Once it is on file, your Run of Show tab opens so we can plan the night together. Questions first? Email Afia.",
+   "callLabel": "Email Afia",
+   "callUrl": "mailto:afia@ampersoundmediagroup.com?subject=Rock%20for%20Reproductive%20Rights"
+  },
+  "agreement": agreement,
+  "paymentLink": "#",
+  "footnote": "Donated hosting. Nothing is owed, now or later. You can always find this portal at ampersoundmediagroup.com by entering your email.",
+  "labels": {
+   "songs": "Music",
+   "timeline": "Run of Show",
+   "songsHeading": "Music",
+   "songsNoun": "music notes",
+   "songsIntro": "",
+   "momentsHeading": "Key moments",
+   "requestsHeading": "Requests",
+   "songNotesPlaceholder": "",
+   "timelineHeading": "Rock for Reproductive Rights run of show",
+   "timelineNoun": "run of show",
+   "momentNoun": "Moment",
+   "timelineIntro": "Our draft for the night. Add band names and set times, move things around, and delete what does not apply. We lock the final version two weeks out.",
+   "timelineNotesLabel": "Run of show notes",
+   "timelineNotesPlaceholder": "Band names and pronunciations, sponsors to thank, fundraising goals, gift drawing details, anything Afia should say or avoid"
+  },
+  "momentFields": [],
+  "vibes": [],
+  "requests": [],
+  "vendors": null,
+  "songSeed": { "moments": {}, "mustPlay": [""], "dontPlay": [""], "playlist": "", "vibe": "", "guestRequests": "", "notes": "" },
+  "timelineSeed": {
+   "moments": [
+    { "time": "6:00 PM", "event": "Doors open. Afia arrives (tentative, confirm at the January planning meeting)" },
+    { "time": "7:00 PM", "event": "Welcome from Afia, first band introduction" },
+    { "time": "", "event": "First band set" },
+    { "time": "", "event": "Transition: mocktails, swag, and gift drawing announcements" },
+    { "time": "", "event": "Next band introduction and set" },
+    { "time": "", "event": "Fundraising moment for Utah Abortion Fund" },
+    { "time": "", "event": "Final band introduction and set" },
+    { "time": "", "event": "Gift drawing winners" },
+    { "time": "11:00 PM", "event": "Closing thank-you, event ends" }
+   ],
+   "notes": ""
+  },
+  "staffingOptions": null
+ };
+})();
+</script>
+<script src="/partner-docs/_assets/portal.js"></script>
+<script>
+/* Donated booking wording. The shared engine speaks in deposits and payments;
+ * this page has neither, so its words are rewritten here without touching the
+ * engine every paid portal uses. The Songs tab is hidden (emcee only), and after
+ * signing the page asks the engine to re-check, so the Run of Show opens as soon
+ * as the signature is on the ClickUp agreement. The contract text is never edited. */
+(function () {
+ var main = document.getElementById("main"), nav = document.getElementById("nav");
+ if (!main || !nav || !window.MutationObserver || !document.createTreeWalker) return;
+ var RULES = [
+  [/^Checking payment confirmation securely with our server\.$/, "Checking your signed agreement with our server."],
+  [/^Payment verification is temporarily unavailable\./, "We could not reach our server just now. Your work is saved, and your Run of Show opens once your signed agreement is confirmed."],
+  [/^Waiting for Stripe to confirm your payment\./, "Filing your signed agreement. Your Run of Show opens as soon as it is on file. There is nothing to pay."],
+  [/^Check payment status$/, "Check again"],
+  [/^Unlocks once payment is confirmed$/, "Unlocks once your agreement is signed"],
+  [/^Agreement signed \u00b7 continue to the deposit \u2192$/, "Agreement signed \u00b7 see what is next \u2192"],
+  [/^Go to the deposit \u2192$/, "See what is next \u2192"],
+  [/^\$0\.00 due now$/, "Nothing due"],
+  [/^\$0\.00$/, "Donated"],
+  [/^Paid in full$/, "Your cost"],
+  [/^One payment, due upon signing$/, "No deposit, no balance, no invoice"]
+ ];
+ var SKIP = /^(TEXTAREA|INPUT|SCRIPT|STYLE)$/;
+ function words(root) {
+  var w = document.createTreeWalker(root, 4, null), n, list = [];
+  while ((n = w.nextNode())) list.push(n);
+  list.forEach(function (t) {
+   var el = t.parentNode;
+   if (!el || SKIP.test(el.nodeName) || (el.closest && el.closest("ol.clauses"))) return;
+   var v = t.nodeValue, s = v.trim();
+   if (!s) return;
+   if (s === "Deposit" && el.closest && el.closest(".steps")) { t.nodeValue = v.replace(s, "Confirmed"); return; }
+   for (var i = 0; i < RULES.length; i++) {
+    if (RULES[i][0].test(s)) { t.nodeValue = v.replace(s, RULES[i][1]); return; }
+   }
+  });
+ }
+ var tries = 0, timer = null;
+ function recheck() {
+  if (timer || tries >= 6) return;
+  timer = setTimeout(function () { timer = null; tries++; window.dispatchEvent(new Event("focus")); }, tries ? 4000 : 1500);
+ }
+ function views() {
+  var h = main.querySelector("h2.sec");
+  if (!h || h.hasAttribute("data-donated")) return;
+  var t = h.textContent, intro = h.nextElementSibling;
+  if (t === "The deposit") {
+   h.setAttribute("data-donated", "1");
+   h.innerHTML = "Signature <em>received</em>";
+   if (intro && intro.classList.contains("intro")) intro.textContent = "Thank you. There is no deposit and nothing to pay. We are confirming your signed agreement now, and your Run of Show tab opens as soon as it is on file.";
+   var card = main.querySelector(".card");
+   if (card) card.innerHTML = '<span class="label">Donated hosting</span><p class="big" style="font-family:var(--head);font-weight:800;font-size:2.7rem;color:var(--gold)">Nothing due</p><p style="margin:0;font-size:0.87rem;color:var(--faint)">No deposit, no balance, no invoice. Questions? Email afia@ampersoundmediagroup.com.</p>';
+   recheck();
+  } else if (t === "You are booked") {
+   h.setAttribute("data-donated", "1");
+   h.innerHTML = "You are <em>confirmed</em>";
+   if (intro && intro.classList.contains("intro")) intro.textContent = "Your signed agreement is on file, and Saturday, February 27, 2027 is on Afia's calendar. Nothing is owed. Your Run of Show tab is open now.";
+   Array.prototype.forEach.call(main.querySelectorAll('[data-go="songs"]'), function (b) { b.parentNode.removeChild(b); });
+  }
+ }
+ function tabs() {
+  Array.prototype.forEach.call(nav.querySelectorAll('button[data-tab="songs"]'), function (b) { b.parentNode.removeChild(b); });
+  Array.prototype.forEach.call(nav.querySelectorAll("button[disabled][title]"), function (b) { if (b.title !== "Unlocks once your agreement is signed") b.title = "Unlocks once your agreement is signed"; });
+ }
+ function run() { views(); words(main); }
+ new MutationObserver(run).observe(main, { childList: true, subtree: true, characterData: true });
+ new MutationObserver(tabs).observe(nav, { childList: true, subtree: true });
+ run(); tabs();
+})();
+</script>
+</body>
+</html>
