@@ -12,7 +12,7 @@ const read=p=>fs.readFileSync(path.join(ROOT,p),'utf8');
 const MANIFEST=JSON.parse(read('tests/portal-manifest.json')).portals;
 const LIVE=new Set(['awaiting-signature','booked','paid']);
 const STAGES=new Set(['draft','closed',...LIVE]);
-const PAYMENTS=new Set(['stripe','installments','external','legacy']);
+const PAYMENTS=new Set(['stripe','installments','external','legacy','donated']);
 const EMAIL=/^[^\s@]+@[^\s@]+\.[A-Za-z]{2,}$/;
 const STRIPE=/^https:\/\/buy\.stripe\.com\/[A-Za-z0-9]+$/;
 const cents=v=>Math.round(Number(v)*100);
@@ -23,6 +23,7 @@ const slugs=kind=>Object.keys(MANIFEST).filter(s=>MANIFEST[s].kind===kind);
 const clickup=s=>MANIFEST[s].source==='clickup';
 const clients=stages=>slugs('client').filter(s=>stages.has(MANIFEST[s].stage));
 const handTyped=stages=>clients(stages).filter(s=>!clickup(s));
+const donated=s=>MANIFEST[s].payment==='donated';
 const slugOf=url=>{const m=/\/client-portal\/([a-z0-9-]+)/.exec(String(url||''));return m&&m[1];};
 
 // Evaluate the page's own data script against the real shared defaults.
@@ -146,6 +147,13 @@ test('live portals match the payment registry and their own email',()=>{
    const reg=(c.installments||[]).map(i=>[i.num,i.amount]);
    assert.deepEqual(reg,page,s+': installment schedule differs between page and payment registry');
   }
+  if(m.payment==='donated'){
+   assert.equal(c.paymentMethod,'donated',s+': donated portal is not registered as donated');
+   assert.equal(c.amount,0,s+': donated portal must register a $0 amount');
+   assert.ok(m.agreementTaskId&&c.taskId===m.agreementTaskId,s+': donated portal must point at its own ClickUp agreement');
+   assert.equal(c.linkId,undefined,s+': donated portal must not register a Stripe link');
+   assert.equal(portal.donated,true,s+': donated portal page does not declare donated');
+  }
   if(m.stage==='awaiting-signature'){
    assert.equal(portal.mode,'proposal',s+': unsigned portal is not in proposal mode');
    assert.ok(portal.agreement&&(portal.agreement.clauses||[]).length,s+': unsigned portal has no agreement to sign');
@@ -156,6 +164,10 @@ test('live portals match the payment registry and their own email',()=>{
 test('live portal pricing adds up and matches its stage',()=>{
  for(const s of handTyped(LIVE)){
   const m=MANIFEST[s],pr=pricing(load(s).portal);
+  if(donated(s)){
+   for(const k of ['total','deposit','balance'])assert.equal(cents(pr[k]),0,s+': donated portal shows a '+k);
+   continue;
+  }
   assert.ok(cents(pr.total)>0,s+': total must be positive');
   const inst=pr.installments||[];
   if(inst.length){
@@ -180,6 +192,21 @@ test('clients have a working way to pay what the portal asks for',()=>{
    if(next)assert.match(String(next.link||''),STRIPE,s+': next installment '+next.num+' has no payment link');
   }
   if(STRIPE.test(String(portal.paymentLink||''))&&m.stage==='paid')assert.equal(PORTALS[s].legacyBooked,true,s+': paid portal still exposes a deposit link');
+ }
+});
+
+test('donated portals never ask for money or tie the booking to a review',()=>{
+ for(const s of slugs('client').filter(donated)){
+  assert.ok(!clickup(s),s+': donated portals are hand-typed, because ClickUp-sourced records require a positive fee');
+  const {html,portal}=load(s);
+  assert.ok(portal,s+': no portal data found on the page');
+  assert.ok(!html.includes('buy.stripe.com'),s+': donated page contains a payment link');
+  assert.ok(!portal.paymentLink||portal.paymentLink==='#',s+': donated page sets a payment link');
+  const clauses=(portal.agreement&&portal.agreement.clauses)||[],terms=JSON.stringify(clauses);
+  assert.ok(!/\{\{(deposit|balance|total|travel)\}\}/.test(terms),s+': donated agreement still prices a deposit, balance, total or travel fee');
+  assert.ok(!clauses.some(c=>c.title==='Payment Method'),s+': donated agreement still has a payment method clause');
+  const reviews=clauses.find(c=>c.title==='Reviews');
+  assert.ok(reviews&&/never required/i.test(reviews.body),s+': donated agreement must say reviews are never required');
  }
 });
 
